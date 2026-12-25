@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Feature } from '../registry'
 import { SM_BUILTIN, CATS_BUILTIN, NAMES_BUILTIN } from './symbols'
+import { useSuggestions } from './useSuggestions'
 
 const KEY = 'mathwriter-note'
 
@@ -29,6 +30,7 @@ function SymbolWriter() {
   const editor = useRef<HTMLDivElement>(null)
   const [category, setCategory] = useState(Object.keys(CATS_BUILTIN)[0])
   const [search, setSearch] = useState('')
+  const suggest = useSuggestions()
 
   useEffect(() => {
     editor.current!.innerText = localStorage.getItem(KEY) ?? ''
@@ -57,9 +59,12 @@ function SymbolWriter() {
         onInput={() => {
           convertCommand()
           save()
+          suggest.update()
         }}
-        className="flex-1 min-h-60 overflow-auto whitespace-pre-wrap rounded-lg border border-slate-700 bg-[#1a1d24] p-4 text-base outline-none"
-      />
+        onKeyDown={suggest.onKeyDown}
+        onBlur={suggest.close}
+        onMouseUp={suggest.close}
+        className="flex-1 min-h-60 overflow-auto whitespace-pre-wrap rounded-lg border border-slate-700 bg-[#1a1d24] p-4 text-base outline-none"/>
       <aside className="md:w-72 flex flex-col gap-2 overflow-auto rounded-lg border border-slate-700 bg-[#1a1d24] p-3">
         <input
           value={search}
@@ -90,6 +95,7 @@ function SymbolWriter() {
           ))}
         </div>
       </aside>
+      {suggest.list}
     </div>
   )
 }
