@@ -1,7 +1,38 @@
+import { useState } from 'react'
+import { features } from './features/registry'
+
 export default function App() {
+  const [activeId, setActiveId] = useState(features[0].id)
+  const Screen = (features.find((f) => f.id === activeId) ?? features[0]).Screen
+
   return (
-    <div className="min-h-screen bg-slate-900 grid place-items-center">
-      <h1 className="text-3xl font-bold text-blue-500">MathWriter</h1>
+    <div className="h-full flex flex-col bg-[#111318] text-slate-200 text-sm">
+      <header className="px-4 py-3 bg-[#0c0e13] border-b border-slate-700 font-semibold text-base">
+        MathWriter
+      </header>
+
+      <nav className="flex gap-1 px-3 pt-2 border-b border-slate-700 overflow-x-auto">
+        {features.map((f) => (
+          <button
+            key={f.id}
+            onClick={() => setActiveId(f.id)}
+            className={`px-3 py-2 whitespace-nowrap border-b-2 ${
+              f.id === activeId ? 'border-blue-500 text-blue-400' : 'border-transparent text-slate-400'
+            }`}
+          >
+            {f.title}
+          </button>
+        ))}
+      </nav>
+
+      <main className="flex-1 min-h-0 overflow-auto">
+        <Screen />
+      </main>
+
+      <footer className="flex gap-4 px-4 py-1 bg-blue-600 text-white text-xs">
+        <span>READY</span>
+        <span>Angle: RAD</span>
+      </footer>
     </div>
   )
 }
