@@ -72,3 +72,9 @@ export function evaluateRows(inputs: string[], scope: Scope = {}): Result[] {
     }
   })
 }
+
+export function savedScope(defs: { code: string }[]) {
+  const scope: Scope = {}
+  evaluateRows(defs.map((d) => d.code), scope)
+  return scope
+}

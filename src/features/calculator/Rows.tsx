@@ -1,12 +1,11 @@
 import { useRows } from '../../lib/store'
-import { evaluateRows } from '../../lib/evaluate'
+import { evaluateRows, savedScope } from '../../lib/evaluate'
 import { toTex } from '../../lib/tex'
 import MathView from './MathView'
 
 export default function Rows() {
- const { inputs, setInputs } = useRows()
-  const results = evaluateRows(inputs)
-
+const { inputs, setInputs, defs } = useRows()
+const results = evaluateRows(inputs, savedScope(defs))
   const update = (i: number, text: string) =>
     setInputs(inputs.map((old, n) => (n === i ? text : old)))
   const remove = (i: number) => {

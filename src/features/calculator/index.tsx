@@ -1,6 +1,7 @@
 import Rows from './Rows'
 import type { Feature } from '../registry'
 import Graph from './Graph'
+import SidePanel from './SidePanel'
 
 const box = 'rounded-lg border border-slate-700 bg-[#1a1d24] p-3'
 
@@ -11,7 +12,7 @@ function Calculator() {
         <section className={`${box} flex-1 min-h-40`}><section className={`${box} flex-1 min-h-40`}><Rows /></section></section>
         <section className={`${box} flex-1 min-h-60`}><Graph /></section>
       </div>
-      <aside className={`${box} md:w-72`}>Side panel</aside>
+      <aside className={`${box} md:w-72`}><SidePanel /></aside>
     </div>
   )
 }

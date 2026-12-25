@@ -1,12 +1,12 @@
 import { all, create } from 'mathjs'
-import { evaluateRows } from './evaluate'
+import { evaluateRows, savedScope } from './evaluate'
 
 const math = create(all)
 
 export type Curve = { label: string; fn: (x: number) => number }
 
-export function getCurves(inputs: string[]): Curve[] {
-  const scope: Record<string, unknown> = {}
+export function getCurves(inputs: string[], defs: { code: string }[]): Curve[] {
+  const scope = savedScope(defs) // කලින් තිබ්බ {} වෙනුවට
   evaluateRows(inputs, scope) // collect variables and functions
 
   return inputs.flatMap((input) => {

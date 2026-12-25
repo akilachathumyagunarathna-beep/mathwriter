@@ -8,6 +8,7 @@ const COLORS = ['#7c3aed', '#059669', '#dc2626', '#2563eb', '#d97706']
 
 export default function Graph() {
   const inputs = useRows((s) => s.inputs)
+  const defs = useRows((s) => s.defs)
   const box = useRef<HTMLDivElement>(null)
   const board = useRef<JXG.Board | null>(null)
 
@@ -27,7 +28,7 @@ export default function Graph() {
   // redraw the curves when rows change (zoom and pan stay)
   useEffect(() => {
     const b = board.current!
-    const drawn = getCurves(inputs).map((c, i) =>
+    const drawn = getCurves(inputs, defs).map((c, i) =>
       b.create('functiongraph', [c.fn], {
         strokeColor: COLORS[i % COLORS.length],
         strokeWidth: 2,
@@ -37,7 +38,7 @@ export default function Graph() {
     return () => {
       if (board.current === b && b.containerObj) drawn.forEach((d) => b.removeObject(d))
     }
-  }, [inputs])
+  }, [inputs, defs])
 
   return <div ref={box} className="jxgbox w-full h-80 bg-white" />
 }
