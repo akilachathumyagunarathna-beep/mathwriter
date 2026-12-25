@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { editor, run } from './editorDom'
 
 const BUTTONS: [label: string, title: string, command: string, value?: string][] = [
   ['↶', 'Undo', 'undo'],
@@ -25,25 +26,12 @@ const FONTS = ['Arial', 'Calibri', 'Times New Roman', 'Courier New', 'Iskoola Po
 const SIZES = [['2', '10'], ['3', '12'], ['4', '14'], ['5', '18'], ['6', '24'], ['7', '36']]
 const style = 'rounded border border-slate-700 bg-[#1a1d24] px-2 py-1 hover:bg-slate-700'
 
-const editor = () => document.querySelector<HTMLElement>('.note')!
 
 // '#0f172a' is the normal text colour of the page
 const TEXT_COLORS = ['#0f172a', '#dc2626', '#ea580c', '#16a34a', '#2563eb', '#7c3aed', '#6b7280']
 const MARK_COLORS = ['transparent', '#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#fed7aa']
 
-// the last selection made inside the page
-let saved: Range | null = null
 
-// puts the selection back, then runs the command
-function run(command: string, value?: string) {
-  const sel = window.getSelection()!
-  editor().focus()
-  if (saved) {
-    sel.removeAllRanges()
-    sel.addRange(saved)
-  }
-  document.execCommand(command, false, value)
-}
 
 type PaletteProps = { label: string; command: string; colors: string[] }
 
@@ -79,16 +67,6 @@ function Palette({ label, command, colors }: PaletteProps) {
 }
 
 export default function Toolbar() {
-  useEffect(() => {
-    const remember = () => {
-      const sel = window.getSelection()
-      const range = sel?.rangeCount ? sel.getRangeAt(0) : null
-      if (range && editor()?.contains(range.commonAncestorContainer)) saved = range.cloneRange()
-    }
-    document.addEventListener('selectionchange', remember)
-    return () => document.removeEventListener('selectionchange', remember)
-  }, [])
-
   const newNote = () => {
     if (!confirm('Delete this note and start a new one?')) return
     editor().focus()

@@ -13,6 +13,15 @@ export default function Graph() {
   const board = useRef<JXG.Board | null>(null)
   const [range, setRange] = useState(['-10', '10', '-6', '6'])
 
+  const [full, setFull] = useState(false)
+
+// Esc leaves full screen
+useEffect(() => {
+  const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setFull(false)
+  window.addEventListener('keydown', onKey)
+  return () => window.removeEventListener('keydown', onKey)
+}, [])
+
   // create the board once
   useEffect(() => {
     const b = JXG.JSXGraph.initBoard(box.current!, {
@@ -60,7 +69,7 @@ export default function Graph() {
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className={full ? 'fixed inset-0 z-50 flex flex-col gap-2 bg-[#111318] p-3' : 'flex flex-col gap-2'}>
       <form onSubmit={apply} className="flex flex-wrap items-center gap-2 text-xs">
         {LABELS.map((label, i) => (
           <label key={label} className="flex items-center gap-1">
@@ -80,8 +89,15 @@ export default function Graph() {
         >
           Reset
         </button>
+        <button
+          type="button"
+          onClick={() => setFull(!full)}
+          className="ml-auto rounded border border-slate-600 px-3 py-1"
+        >
+          {full ? '✕ Exit' : '⛶ Full screen'}
+        </button>
       </form>
-      <div ref={box} className="jxgbox w-full h-80 bg-white" />
+      <div ref={box} className={`jxgbox w-full bg-white ${full ? 'flex-1 min-h-0' : 'h-80'}`} />
     </div>
   )
 }

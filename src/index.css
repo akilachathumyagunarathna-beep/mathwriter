@@ -6,9 +6,20 @@ html, body, #root { height: 100%; margin: 0; }
 .note ul { list-style: disc; padding-left: 1.5rem; }
 .note ol { list-style: decimal; padding-left: 1.5rem; }
 
+.note table { width: 100%; border-collapse: collapse; }
+.note td { border: 1px solid #334155; padding: 4px 8px; }
+.note .obj { display: inline-block; vertical-align: middle; max-width: 100%; }
+.note .eq, .note .obj, .note img { cursor: pointer; }
+.note .page-break { border-top: 2px dashed #94a3b8; margin: 16px 0; }
+
 @media print {
-  html, body, #root { height: auto; }
-  body * { visibility: hidden; }
-  .note, .note * { visibility: visible; }
-  .note { position: absolute; left: 0; top: 0; max-width: none; overflow: visible; box-shadow: none; }
+  body *:not(:has(.note)):not(.note):not(.note *) { display: none !important; }
+  html, body, #root, body *:has(.note) {
+    display: block !important; height: auto !important; overflow: visible !important;
+    padding: 0 !important; margin: 0 !important; background: white !important;
+  }
+  .note { max-width: none; overflow: visible; box-shadow: none; print-color-adjust: exact; }
+  .note .page-break { break-after: page; border: 0; }
 }
+
+.note img { -webkit-user-drag: none; }

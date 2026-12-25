@@ -3,7 +3,7 @@ import type { Feature } from '../registry'
 import { SM_BUILTIN, CATS_BUILTIN, NAMES_BUILTIN } from './symbols'
 import { useSuggestions } from './useSuggestions'
 import DOMPurify from 'dompurify'
-import Toolbar from './Toolbar'
+import Ribbon from './Ribbon'
 
 const KEY = 'mathwriter-note'
 const HTML_KEY = 'mathwriter-note-html'
@@ -38,11 +38,17 @@ function SymbolWriter() {
   useEffect(() => {
    const html = localStorage.getItem(HTML_KEY)
     if (html === null) editor.current!.innerText = localStorage.getItem(KEY) ?? ''
-    else editor.current!.innerHTML = DOMPurify.sanitize(html)
+    else editor.current!.innerHTML = DOMPurify.sanitize(html, { ADD_ATTR: ['contenteditable'] })
     editor.current!.focus()
   }, [])
 
-  const save = () => localStorage.setItem(HTML_KEY, editor.current!.innerHTML)
+  const save = () => {
+  try {
+    localStorage.setItem(HTML_KEY, editor.current!.innerHTML)
+  } catch {
+    alert('Note is too large to auto-save. Remove some images.')
+  }
+}
 
   const insert = (symbol: string) => {
     if (document.activeElement !== editor.current) editor.current!.focus()
@@ -58,7 +64,7 @@ function SymbolWriter() {
   return (
     <div className="h-full flex flex-col md:flex-row gap-3 p-3">
       <div className="flex-1 min-w-0 min-h-0 flex flex-col gap-2">
-      <Toolbar />
+      <Ribbon />
       <div
         ref={editor}
         contentEditable
