@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import type { Feature } from '../registry'
 import { SM_BUILTIN, CATS_BUILTIN, NAMES_BUILTIN } from './symbols'
 import { useSuggestions } from './useSuggestions'
+import DOMPurify from 'dompurify'
+import Toolbar from './Toolbar'
 
 const KEY = 'mathwriter-note'
+const HTML_KEY = 'mathwriter-note-html'
 
 // after a space, turns a command like "/alpha " into its symbol
 function convertCommand() {
@@ -33,11 +36,13 @@ function SymbolWriter() {
   const suggest = useSuggestions()
 
   useEffect(() => {
-    editor.current!.innerText = localStorage.getItem(KEY) ?? ''
+   const html = localStorage.getItem(HTML_KEY)
+    if (html === null) editor.current!.innerText = localStorage.getItem(KEY) ?? ''
+    else editor.current!.innerHTML = DOMPurify.sanitize(html)
     editor.current!.focus()
   }, [])
 
-  const save = () => localStorage.setItem(KEY, editor.current!.innerText)
+  const save = () => localStorage.setItem(HTML_KEY, editor.current!.innerHTML)
 
   const insert = (symbol: string) => {
     if (document.activeElement !== editor.current) editor.current!.focus()
@@ -52,6 +57,8 @@ function SymbolWriter() {
 
   return (
     <div className="h-full flex flex-col md:flex-row gap-3 p-3">
+      <div className="flex-1 min-w-0 min-h-0 flex flex-col gap-2">
+      <Toolbar />
       <div
         ref={editor}
         contentEditable
@@ -64,7 +71,8 @@ function SymbolWriter() {
         onKeyDown={suggest.onKeyDown}
         onBlur={suggest.close}
         onMouseUp={suggest.close}
-        className="flex-1 min-h-60 overflow-auto whitespace-pre-wrap rounded-lg border border-slate-700 bg-[#1a1d24] p-4 text-base outline-none"/>
+        className="note flex-1 min-h-60 overflow-auto whitespace-pre-wrap rounded-lg border border-slate-700 bg-[#1a1d24] p-4 text-base outline-none"/>
+        </div>
       <aside className="md:w-72 flex flex-col gap-2 overflow-auto rounded-lg border border-slate-700 bg-[#1a1d24] p-3">
         <input
           value={search}
