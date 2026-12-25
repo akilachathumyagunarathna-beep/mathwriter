@@ -4,6 +4,8 @@ import { SM_BUILTIN, CATS_BUILTIN, NAMES_BUILTIN } from './symbols'
 import { useSuggestions } from './useSuggestions'
 import DOMPurify from 'dompurify'
 import Ribbon from './Ribbon'
+import CustomShortcuts from './CustomShortcuts'
+import { allSymbols } from './customs'
 
 const KEY = 'mathwriter-note'
 const HTML_KEY = 'mathwriter-note-html'
@@ -20,7 +22,7 @@ function convertCommand() {
 
   // try every "/" from the left, so "x/^2" and "/1/2" both work
   for (let i = word.indexOf('/'); i >= 0; i = word.indexOf('/', i + 1)) {
-    const symbol = SM_BUILTIN[word.slice(i)]
+    const symbol = allSymbols()[word.slice(i)]
     if (symbol) {
       sel.setBaseAndExtent(node, end - (word.length - i) - 1, node, end)
       document.execCommand('insertText', false, symbol)
@@ -80,6 +82,7 @@ function SymbolWriter() {
         className="note w-full max-w-[794px] mx-auto flex-1 min-h-60 overflow-auto whitespace-pre-wrap rounded bg-white text-slate-900 p-10 text-base shadow-lg outline-none"/>
         </div>
       <aside className="md:w-72 flex flex-col gap-2 overflow-auto rounded-lg border border-slate-700 bg-[#1a1d24] p-3">
+        <CustomShortcuts />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}

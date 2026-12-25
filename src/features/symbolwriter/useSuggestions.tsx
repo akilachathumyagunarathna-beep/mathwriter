@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent } from 'react'
-import { SM_BUILTIN, NAMES_BUILTIN } from './symbols'
-
+import { NAMES_BUILTIN } from './symbols'
+import { allSymbols } from './customs'
 type Menu = { typed: string; keys: string[]; active: number; left: number; top: number }
 
 // finds what is being typed after "/" just before the cursor
@@ -12,7 +12,7 @@ function findMatches(): Menu | null {
   const word = node.textContent!.slice(0, sel.anchorOffset).match(/\S+$/)?.[0] ?? ''
   for (let i = word.indexOf('/'); i >= 0; i = word.indexOf('/', i + 1)) {
     const typed = word.slice(i)
-    const keys = Object.keys(SM_BUILTIN)
+    const keys = Object.keys(allSymbols())
       .filter((k) => k.startsWith(typed))
       .sort((a, b) => a.length - b.length)
       .slice(0, 8)
@@ -36,7 +36,7 @@ export function useSuggestions() {
     if (!menu || !sel || !node) return
     // select the typed "/al" and write the symbol over it
     sel.setBaseAndExtent(node, sel.anchorOffset - menu.typed.length, node, sel.anchorOffset)
-    document.execCommand('insertText', false, SM_BUILTIN[key])
+    document.execCommand('insertText', false, allSymbols()[key])
     close()
   }
 
@@ -63,7 +63,7 @@ export function useSuggestions() {
             onClick={() => accept(k)}
             className={`flex w-full gap-3 px-3 py-1 text-left ${i === menu.active ? 'bg-blue-600' : ''}`}
           >
-            <span className="w-6 text-center">{SM_BUILTIN[k]}</span>
+            <span className="w-6 truncate text-center">{allSymbols()[k]}</span>
             <span className="font-mono">{k}</span>
             <span className="truncate text-xs text-slate-400">{NAMES_BUILTIN[k]}</span>
           </button>
