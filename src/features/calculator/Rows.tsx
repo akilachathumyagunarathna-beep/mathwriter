@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { evaluateRows } from '../../lib/evaluate'
+import { toTex } from '../../lib/tex'
+import MathView from './MathView'
 
 export default function Rows() {
   const [inputs, setInputs] = useState([''])
@@ -20,6 +22,9 @@ export default function Rows() {
             onKeyDown={(e) => e.key === 'Enter' && setInputs([...inputs, ''])}
             className="flex-1 min-w-0 rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono"
           />
+          <span className="w-48 overflow-x-auto overflow-y-hidden">
+            <MathView tex={toTex(input)} />
+          </span>
           <span className={`w-40 truncate text-right ${results[i].status === 'error' ? 'text-red-400' : ''}`}>
             {results[i].answer}
           </span>
