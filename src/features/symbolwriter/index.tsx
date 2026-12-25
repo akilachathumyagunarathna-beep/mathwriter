@@ -71,7 +71,7 @@ function SymbolWriter() {
         onKeyDown={suggest.onKeyDown}
         onBlur={suggest.close}
         onMouseUp={suggest.close}
-        className="note flex-1 min-h-60 overflow-auto whitespace-pre-wrap rounded-lg border border-slate-700 bg-[#1a1d24] p-4 text-base outline-none"/>
+        className="note w-full max-w-[794px] mx-auto flex-1 min-h-60 overflow-auto whitespace-pre-wrap rounded bg-white text-slate-900 p-10 text-base shadow-lg outline-none"/>
         </div>
       <aside className="md:w-72 flex flex-col gap-2 overflow-auto rounded-lg border border-slate-700 bg-[#1a1d24] p-3">
         <input
