@@ -40,6 +40,9 @@ export default function Rows() {
           <button onClick={() => remove(i)} title="Delete row" className="px-2 py-1 rounded text-red-400 hover:bg-red-950">
             ✕
           </button>
+          <button onClick={() => navigator.clipboard.writeText(results[i].status === 'error' ? input : results[i].answer || input)} title="Copy" className="px-2 py-1 rounded text-slate-400 hover:bg-slate-700 active:text-green-400">
+             ⧉
+          </button>
 
         </div>
       ))}
