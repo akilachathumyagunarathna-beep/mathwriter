@@ -31,6 +31,10 @@ export default function Rows() {
           <span className="w-12 text-xs text-blue-400">{results[i].status}</span>
         </div>
       ))}
+
+      <button onClick={() => setInputs([...inputs, ''])}className="self-center w-1/2 rounded border border-slate-600 bg-slate-800 py-1 hover:bg-slate-700" >
+        + Add row
+      </button>
     </div>
   )
 }
