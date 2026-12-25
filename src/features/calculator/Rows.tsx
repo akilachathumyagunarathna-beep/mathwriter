@@ -9,6 +9,10 @@ export default function Rows() {
 
   const update = (i: number, text: string) =>
     setInputs(inputs.map((old, n) => (n === i ? text : old)))
+  const remove = (i: number) => {
+  const rest = inputs.filter((_, n) => n !== i)
+  setInputs(rest.length ? rest : [''])
+}
 
   return (
     <div className="flex flex-col gap-2">
@@ -29,6 +33,14 @@ export default function Rows() {
             {results[i].answer}
           </span>
           <span className="w-12 text-xs text-blue-400">{results[i].status}</span>
+
+          <button onClick={() => update(i, '')} title="Clear" className="px-2 py-1 rounded text-slate-400 hover:bg-slate-700">
+                ⌫
+          </button>
+          <button onClick={() => remove(i)} title="Delete row" className="px-2 py-1 rounded text-red-400 hover:bg-red-950">
+            ✕
+          </button>
+
         </div>
       ))}
 
