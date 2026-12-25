@@ -50,6 +50,25 @@ function fromBase(base: number) {
   })
 }
 
+// sigma(i^2, i, 1, 10) adds i^2 for i = 1..10
+type Scope = Map<string, unknown>
+function sigma([f, v, from, to]: MathNode[], _math: unknown, scope: Scope) {
+  const name = v.toString()
+  const start = Number(from.compile().evaluate(scope))
+  const end = Number(to.compile().evaluate(scope))
+  if (end - start > 100000) throw new Error('Too many terms')
+  let total: unknown = 0
+  for (let k = start; k <= end; k++) {
+    const term = f.transform((n) =>
+      'name' in n && n.name === name ? new math.ConstantNode(k) : n,
+    )
+    total = math.add(total as number, term.compile().evaluate(scope))
+  }
+  return total
+}
+sigma.rawArgs = true
+
+
 export const SYMBOLIC = ['diff', 'diff2', 'integrate', 'solve', 'factor', 'expand', 'limit']
 
 math.import(
@@ -91,6 +110,8 @@ math.import(
     factor: symbolic((p) => call('factor', p)),
     expand: symbolic((p) => call('expand', p)),
     limit: symbolic((p) => call('limit', p)),
+
+    sigma,
 
     // number bases
     bin: fromBase(2),

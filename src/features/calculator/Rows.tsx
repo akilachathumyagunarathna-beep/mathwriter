@@ -44,7 +44,11 @@ const autoSave = (text: string) => {
             <MathView tex={toTex(input)} />
           </span>
           <span className={`w-40 truncate text-right ${results[i].status === 'error' ? 'text-red-400' : ''}`}>
-            {results[i].answer}
+            {results[i].status !== 'error' && /[\^/*[]/.test(results[i].answer) ? (
+              <MathView tex={toTex(results[i].answer) || results[i].answer} />
+            ) : (
+              results[i].answer
+            )}
           </span>
           <span className="w-12 text-xs text-blue-400">{results[i].status}</span>
 
