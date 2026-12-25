@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import { all, create } from 'mathjs'
 import { useRows } from '../../lib/store'
-import { savedScope } from '../../lib/evaluate'
+import { addDef } from '../../lib/defs'
 
-const math = create(all)
 const field = 'w-full rounded bg-slate-900 border border-slate-700 px-2 py-1'
 
 export default function SidePanel() {
@@ -14,26 +12,16 @@ export default function SidePanel() {
   const [error, setError] = useState('')
 
   const save = () => {
-    // "a" is a variable, "bmi(w,h)" is a function
-    const match = name.trim().match(/^([A-Za-z_]\w*)(\([\w\s,]+\))?$/)
-    if (!match) return setError('Name: a or bmi(w,h)')
-    const id = match[1]
-    if (id === 'x' || id === 'y') return setError('x, y are for the graph')
-    if (id in math) return setError(`"${id}" is already used by maths`)
-
-    const code = `${name.trim()} = ${value}`
-    const others = defs.filter((d) => d.code.match(/^\w+/)?.[0] !== id)
-    try {
-      math.parse(code).compile().evaluate(savedScope(others))
-    } catch (e) {
-      return setError((e as Error).message)
-    }
-    setDefs([...others, { code, note }])
+  try {
+    setDefs(addDef(defs, `${name.trim()} = ${value}`, note))
     setName('')
     setValue('')
     setNote('')
     setError('')
+  } catch (e) {
+    setError((e as Error).message)
   }
+}
 
   return (
     <div className="flex flex-col gap-2">

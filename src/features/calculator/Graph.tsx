@@ -22,7 +22,10 @@ export default function Graph() {
       zoom: { wheel: true, needShift: false },
     })
     board.current = b
-    return () => JXG.JSXGraph.freeBoard(b)
+    return () => {
+  board.current = null // tell the other effect this board is gone
+  JXG.JSXGraph.freeBoard(b)
+}
   }, [])
 
   // redraw the curves when rows change (zoom and pan stay)
@@ -36,7 +39,7 @@ export default function Graph() {
       }),
     )
     return () => {
-      if (board.current === b && b.containerObj) drawn.forEach((d) => b.removeObject(d))
+  if (board.current === b) drawn.forEach((d) => b.removeObject(d))
     }
   }, [inputs, defs])
 

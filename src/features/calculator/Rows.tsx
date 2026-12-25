@@ -2,9 +2,17 @@ import { useRows } from '../../lib/store'
 import { evaluateRows, savedScope } from '../../lib/evaluate'
 import { toTex } from '../../lib/tex'
 import MathView from './MathView'
+import { addDef } from '../../lib/defs'
 
 export default function Rows() {
-const { inputs, setInputs, defs } = useRows()
+const { inputs, setInputs, defs, setDefs } = useRows()
+const autoSave = (text: string) => {
+  try {
+    setDefs(addDef(defs, text))
+  } catch {
+    // not a variable or function: nothing to save
+  }
+}
 const results = evaluateRows(inputs, savedScope(defs))
   const update = (i: number, text: string) =>
     setInputs(inputs.map((old, n) => (n === i ? text : old)))
@@ -22,6 +30,7 @@ const results = evaluateRows(inputs, savedScope(defs))
             autoFocus
             value={input}
             onChange={(e) => update(i, e.target.value)}
+            onBlur={() => autoSave(input)}
             onKeyDown={(e) => e.key === 'Enter' && setInputs([...inputs, ''])}
             className="flex-1 min-w-0 rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono"
           />
