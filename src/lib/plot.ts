@@ -3,13 +3,14 @@ import { evaluateRows, savedScope } from './evaluate'
 
 const math = create(all)
 
-export type Curve = { label: string; fn: (x: number) => number }
+export type Curve = { label: string; color: string; fn: (x: number) => number }
+const COLORS = ['#7c3aed', '#059669', '#dc2626', '#2563eb', '#d97706']
 
 export function getCurves(inputs: string[], defs: { code: string }[]): Curve[] {
   const scope = savedScope(defs) // කලින් තිබ්බ {} වෙනුවට
   evaluateRows(inputs, scope) // collect variables and functions
 
-  return inputs.flatMap((input) => {
+  const found = inputs.flatMap((input) => {
     // accept "f(x) = ...", "y = ..." or a plain expression
     const match = input.match(/^\s*(?:y|[A-Za-z_]\w*\s*\(\s*x\s*\))\s*=(.+)$/)
     if (!match && input.includes('=')) return []
@@ -31,4 +32,5 @@ export function getCurves(inputs: string[], defs: { code: string }[]): Curve[] {
       return [] // still typing
     }
   })
+  return found.map((c, i) => ({ ...c, color: COLORS[i % COLORS.length] }))
 }

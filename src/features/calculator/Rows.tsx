@@ -3,9 +3,11 @@ import { evaluateRows, savedScope } from '../../lib/evaluate'
 import { toTex } from '../../lib/tex'
 import MathView from './MathView'
 import { addDef } from '../../lib/defs'
+import { getCurves } from '../../lib/plot'
 
 export default function Rows() {
 const { inputs, setInputs, defs, setDefs } = useRows()
+const { hidden, toggleGraph } = useRows()
 const autoSave = (text: string) => {
   try {
     setDefs(addDef(defs, text))
@@ -13,7 +15,8 @@ const autoSave = (text: string) => {
     // not a variable or function: nothing to save
   }
 }
-const results = evaluateRows(inputs, savedScope(defs))
+  const results = evaluateRows(inputs, savedScope(defs))
+  const curves = getCurves(inputs, defs)
   const update = (i: number, text: string) =>
     setInputs(inputs.map((old, n) => (n === i ? text : old)))
   const remove = (i: number) => {
@@ -26,6 +29,9 @@ const results = evaluateRows(inputs, savedScope(defs))
       {inputs.map((input, i) => (
         <div key={i} className="flex items-center gap-2">
           <span className="w-6 text-slate-500">{i + 1}</span>
+          <button onClick={() => toggleGraph(input)}title="Graph on / off"className={`w-5 ${hidden.includes(input) ? 'opacity-30' : ''}`}style={{ color: curves.find((c) => c.label === input)?.color ?? 'transparent' }}>
+            ●
+          </button>
           <input
             autoFocus
             value={input}
