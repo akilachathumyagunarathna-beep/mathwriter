@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useRows } from '../../lib/store'
 import { evaluateRows } from '../../lib/evaluate'
 import { toTex } from '../../lib/tex'
 import MathView from './MathView'
 
 export default function Rows() {
-  const [inputs, setInputs] = useState([''])
+ const { inputs, setInputs } = useRows()
   const results = evaluateRows(inputs)
 
   const update = (i: number, text: string) =>

@@ -51,8 +51,8 @@ function solveLinear(input: string, scope: Scope): Result {
   return { answer: `${name} = ${format(value)}`, status: 'solved' }
 }
 
-export function evaluateRows(inputs: string[]): Result[] {
-  const scope: Scope = {} // variables shared by all rows
+export function evaluateRows(inputs: string[], scope: Scope = {}): Result[] {
+  
 
   return inputs.map((input) => {
     if (!input.trim()) return { answer: '', status: '' }
@@ -66,7 +66,9 @@ export function evaluateRows(inputs: string[]): Result[] {
       const answer = typeof value === 'function' ? input : format(value)
       return { answer, status: saved ? 'saved' : 'ok' }
     } catch (e) {
-      return { answer: (e as Error).message, status: 'error' }
+      const message = (e as Error).message
+      if (message === 'Undefined symbol x') return { answer: '', status: 'graph' }
+      return { answer: message, status: 'error' }
     }
   })
 }

@@ -11,11 +11,13 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "jsxgraph": "^1.14.4",
     "katex": "^0.19.1",
     "mathjs": "^15.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@types/katex": "^0.16.8",

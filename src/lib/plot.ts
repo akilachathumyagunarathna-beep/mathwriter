@@ -1,0 +1,34 @@
+import { all, create } from 'mathjs'
+import { evaluateRows } from './evaluate'
+
+const math = create(all)
+
+export type Curve = { label: string; fn: (x: number) => number }
+
+export function getCurves(inputs: string[]): Curve[] {
+  const scope: Record<string, unknown> = {}
+  evaluateRows(inputs, scope) // collect variables and functions
+
+  return inputs.flatMap((input) => {
+    // accept "f(x) = ...", "y = ..." or a plain expression
+    const match = input.match(/^\s*(?:y|[A-Za-z_]\w*\s*\(\s*x\s*\))\s*=(.+)$/)
+    if (!match && input.includes('=')) return []
+    try {
+      const node = math.parse(match ? match[1] : input)
+      const usesX = node.filter((n) => 'name' in n && n.name === 'x').length > 0
+      if (!usesX) return []
+      const code = node.compile()
+      const fn = (x: number) => {
+        try {
+          const y = code.evaluate({ ...scope, x })
+          return typeof y === 'number' ? y : NaN
+        } catch {
+          return NaN
+        }
+      }
+      return [{ label: input, fn }]
+    } catch {
+      return [] // still typing
+    }
+  })
+}
