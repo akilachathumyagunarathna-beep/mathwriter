@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "dompurify": "^3.5.2",
     "jsxgraph": "^1.14.4",
     "katex": "^0.19.1",
     "mathjs": "^15.3.0",
