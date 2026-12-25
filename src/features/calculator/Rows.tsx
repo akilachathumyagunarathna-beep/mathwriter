@@ -65,9 +65,20 @@ const autoSave = (text: string) => {
         </div>
       ))}
 
-      <button onClick={() => setInputs([...inputs, ''])}className="self-center w-1/2 rounded border border-slate-600 bg-slate-800 py-1 hover:bg-slate-700" >
-        + Add row
-      </button>
+      <div className="sticky -bottom-3 flex justify-center gap-2 bg-[#1a1d24] py-2">
+          <button
+            onClick={() => setInputs([...inputs, ''])}
+            className="w-1/2 rounded border border-slate-600 bg-slate-800 py-1 hover:bg-slate-700"
+          >
+            + Add row
+          </button>
+          <button
+            onClick={() => confirm('Clear all rows?') && setInputs([''])}
+            className="rounded border border-red-800 px-3 py-1 text-red-400 hover:bg-red-950"
+          >
+            Clear all
+          </button>
+      </div>
     </div>
   )
 }
