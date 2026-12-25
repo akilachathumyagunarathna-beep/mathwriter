@@ -23,3 +23,12 @@ html, body, #root { height: 100%; margin: 0; }
 }
 
 .note img { -webkit-user-drag: none; }
+
+.note .cmd { margin: 8px 0; padding: 8px; border: 1px dashed #cbd5e1; border-radius: 6px; cursor: pointer; }
+.note .cmd:has(> .cmd-host) > .cmd-out { display: none; }
+.cmd-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
+.cmd-error { color: #dc2626; font-size: 0.85rem; }
+@media print {
+  .note .cmd { border: 0; padding: 0; }
+  .note .cmd-host { display: none !important; }
+}

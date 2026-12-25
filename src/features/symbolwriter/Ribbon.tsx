@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Toolbar from './Toolbar'
 import InsertTab from './InsertTab'
 import { rememberSelection } from './editorDom'
+import CommandBlocks from './CommandBlocks'
 
 export default function Ribbon() {
   const [tab, setTab] = useState<'Home' | 'Insert'>('Home')
@@ -25,6 +26,7 @@ export default function Ribbon() {
         ))}
       </div>
       {tab === 'Home' ? <Toolbar /> : <InsertTab />}
+      <CommandBlocks />
     </div>
   )
 }

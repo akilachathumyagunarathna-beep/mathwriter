@@ -5,7 +5,7 @@ const H = 300
 const COLORS = ['#2563eb', '#dc2626', '#16a34a', '#7c3aed']
 
 // draws y = f(x) graphs as an SVG picture, sharp when printed
-export function graphSvg(functions: string[], x0: number, x1: number, y0: number, y1: number) {
+export function graphSvg(functions: string[], x0: number, x1: number, y0: number, y1: number, scope: object = {}) {
   const px = (x: number) => ((x - x0) / (x1 - x0)) * W
   const py = (y: number) => H - ((y - y0) / (y1 - y0)) * H
 
@@ -39,7 +39,7 @@ export function graphSvg(functions: string[], x0: number, x1: number, y0: number
     let path = ''
     let drawing = false
     for (let i = 0; i <= W; i++) {
-      const y: unknown = code.evaluate({ x: x0 + (i / W) * (x1 - x0) })
+      const y: unknown = code.evaluate({ ...scope, x: x0 + (i / W) * (x1 - x0) })
       if (typeof y === 'number' && y >= y0 && y <= y1) {
         path += `${drawing ? 'L' : 'M'}${i} ${py(y).toFixed(1)}`
         drawing = true

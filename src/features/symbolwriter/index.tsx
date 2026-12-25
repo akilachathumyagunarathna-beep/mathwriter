@@ -41,6 +41,7 @@ function SymbolWriter() {
    const html = localStorage.getItem(HTML_KEY)
     if (html === null) editor.current!.innerText = localStorage.getItem(KEY) ?? ''
     else editor.current!.innerHTML = DOMPurify.sanitize(html, { ADD_ATTR: ['contenteditable'] })
+    editor.current!.querySelectorAll('.cmd-host').forEach((old) => old.remove())
     editor.current!.focus()
   }, [])
 

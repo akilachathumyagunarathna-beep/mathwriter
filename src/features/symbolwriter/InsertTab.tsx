@@ -140,6 +140,15 @@ export default function InsertTab() {
         ))}
         <button className={style} onClick={() => setBox(box === 'chart' ? null : 'chart')}>📊 Chart</button>
         <button className={style} onClick={() => setBox(box === 'graph' ? null : 'graph')}>📈 Graph</button>
+        <button
+          className={style}
+          onClick={() => {
+            insertHtml('<div class="cmd" contenteditable="false" data-new="1" data-code=""></div><div><br></div>')
+            editor().querySelector<HTMLElement>('.cmd[data-new]')?.click()
+          }}
+        >
+          ⌨ Command block
+        </button>
         <button className={style} onClick={() => insertHtml(PAPER)}>Paper header</button>
         <button className={style} onClick={() => insertHtml('<div class="page-break" contenteditable="false"></div><div><br></div>')}>
           Page break
