@@ -1,7 +1,6 @@
-import { all, create } from 'mathjs'
+import { math, SYMBOLIC } from './math'
 import { evaluateRows, savedScope } from './evaluate'
 
-const math = create(all)
 
 export type Curve = { label: string; color: string; fn: (x: number) => number }
 const COLORS = ['#7c3aed', '#059669', '#dc2626', '#2563eb', '#d97706']
@@ -17,7 +16,8 @@ export function getCurves(inputs: string[], defs: { code: string }[]): Curve[] {
     try {
       const node = math.parse(match ? match[1] : input)
       const usesX = node.filter((n) => 'name' in n && n.name === 'x').length > 0
-      if (!usesX) return []
+      const symbolic = node.filter((n) => 'fn' in n && SYMBOLIC.includes(String(n.fn))).length > 0
+      if (!usesX || symbolic) return []
       const code = node.compile()
       const fn = (x: number) => {
         try {

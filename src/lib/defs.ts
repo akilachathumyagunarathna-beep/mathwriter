@@ -1,8 +1,7 @@
-import { all, create } from 'mathjs'
+import { math } from './math'
 import { savedScope } from './evaluate'
 import type { Def } from './store'
 
-const math = create(all)
 
 // returns the new list, or throws if "code" cannot be saved
 export function addDef(defs: Def[], code: string, note = ''): Def[] {

@@ -1,6 +1,5 @@
-import { all, create } from 'mathjs'
+import { math } from './math'
 
-const math = create(all)
 
 export type Result = { answer: string; status: string }
 
@@ -63,7 +62,8 @@ export function evaluateRows(inputs: string[], scope: Scope = {}): Result[] {
       const node = math.parse(input)
       const value = node.compile().evaluate(scope)
       const saved = node.type.includes('Assignment')
-      const answer = typeof value === 'function' ? input : format(value)
+      const answer =
+        typeof value === 'function' ? input : typeof value === 'string' ? value : format(value)
       return { answer, status: saved ? 'saved' : 'ok' }
     } catch (e) {
       const message = (e as Error).message
