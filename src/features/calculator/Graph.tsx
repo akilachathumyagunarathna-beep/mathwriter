@@ -3,6 +3,7 @@ import JXG from 'jsxgraph'
 import '../../../node_modules/jsxgraph/distrib/jsxgraph.css'
 import { useRows } from '../../lib/store'
 import { getCurves } from '../../lib/plot'
+import { useSettings } from '../../lib/settings'
 
 const HOME: [number, number, number, number] = [-10, 6, 10, -6] // left, top, right, bottom
 const LABELS = ['x min', 'x max', 'y min', 'y max']
@@ -27,6 +28,7 @@ useEffect(() => {
     const b = JXG.JSXGraph.initBoard(box.current!, {
       boundingbox: HOME,
       axis: true,
+      grid: useSettings.getState().grid,
       showCopyright: false,
       showNavigation: false,
       pan: { enabled: true, needShift: false },

@@ -1,11 +1,14 @@
 import { math } from './math'
+import { useSettings } from './settings'
+import { degreeFunctions } from './angle'
 
 
 export type Result = { answer: string; status: string }
 
 type Scope = Record<string, unknown>
 
-const format = (value: unknown) => math.format(value, { precision: 10 })
+const format = (value: unknown) =>
+  math.format(value, { precision: useSettings.getState().digits })
 
 // name = ... or f(x) = ...
 const ASSIGNMENT = /^\s*[A-Za-z_]\w*\s*(\([^)]*\))?\s*=(?!=)/
@@ -52,7 +55,7 @@ function solveLinear(input: string, scope: Scope): Result {
 
 export function evaluateRows(inputs: string[], scope: Scope = {}): Result[] {
   
-
+  if (useSettings.getState().angle === 'DEG') Object.assign(scope, degreeFunctions())
   return inputs.map((input) => {
     if (!input.trim()) return { answer: '', status: '' }
     try {

@@ -32,3 +32,10 @@ html, body, #root { height: 100%; margin: 0; }
   .note .cmd { border: 0; padding: 0; }
   .note .cmd-host { display: none !important; }
 }
+
+.light .bg-\[\#111318\], .light .bg-slate-900 { background-color: #ffffff; }
+.light .bg-\[\#1a1d24\], .light .bg-\[\#0c0e13\] { background-color: #f1f5f9; }
+.light .bg-slate-800 { background-color: #e2e8f0; }
+.light .text-slate-200 { color: #0f172a; }
+.light .border-slate-700, .light .border-slate-600 { border-color: #cbd5e1; }
+.light .hover\:bg-slate-700:hover { background-color: #dbeafe; }
