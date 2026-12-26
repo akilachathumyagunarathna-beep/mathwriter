@@ -38,7 +38,7 @@ export default function App() {
 
       <footer className="flex gap-4 px-4 py-1 bg-blue-600 text-white text-xs">
         <span>READY</span>
-        <span>Angle: RAD</span> → <span>Angle: {angle}</span>
+        <span>Angle: {angle}</span>
       </footer>
     </div>
   )

@@ -52,6 +52,9 @@ function Settings() {
       <section className={box}>
         <h2 className="font-semibold">Help</h2>
         <button className={button} onClick={() => setHelp(true)}>📖 User guide</button>
+        <a href={`${import.meta.env.BASE_URL}MathWriter-Guide.pdf`} download className={`${button} text-center`}>
+          ⬇ Download PDF guide
+        </a>
       </section>
           {help && <HelpWindow onClose={() => setHelp(false)} />}
       <section className={box}>
