@@ -6,9 +6,11 @@ import { SHAPES } from './shapes'
 import ChartBox from './ChartBox'
 import GraphBox from './GraphBox'
 import ObjectHandles from './ObjectHandles'
+import DataBox from './DataBox'
 
 const style = 'rounded border border-slate-700 bg-[#1a1d24] px-2 py-1 hover:bg-slate-700'
 const field = 'rounded bg-slate-900 border border-slate-700 px-2 py-1'
+
 
 const TEMPLATES: [string, string][] = [
   ['a/b', '\\frac{a}{b}'],
@@ -55,7 +57,7 @@ export default function InsertTab() {
   const [cols, setCols] = useState(3)
   const [picked, setPicked] = useState<HTMLElement | null>(null)
   const [editing, setEditing] = useState<HTMLElement | null>(null)
-  const [box, setBox] = useState<'chart' | 'graph' | null>(null)
+  const [box, setBox] = useState<'chart' | 'graph' | 'data' | null>(null)
 
   // click a picture, shape or equation in the page to pick it
   useEffect(() => {
@@ -149,6 +151,7 @@ export default function InsertTab() {
         >
           ⌨ Command block
         </button>
+        <button className={style} onClick={() => setBox(box === 'data' ? null : 'data')}>🧮 Data lab</button>
         <button className={style} onClick={() => insertHtml(PAPER)}>Paper header</button>
         <button className={style} onClick={() => insertHtml('<div class="page-break" contenteditable="false"></div><div><br></div>')}>
           Page break
@@ -161,6 +164,7 @@ export default function InsertTab() {
 
           {box === 'chart' && <ChartBox onDone={() => setBox(null)} />}
           {box === 'graph' && <GraphBox onDone={() => setBox(null)} />}
+          {box === 'data' && <DataBox onDone={() => setBox(null)} />}
           <ObjectHandles target={picked?.isConnected ? picked : null} />
 
       {tex !== null && (

@@ -39,3 +39,5 @@ html, body, #root { height: 100%; margin: 0; }
 .light .text-slate-200 { color: #0f172a; }
 .light .border-slate-700, .light .border-slate-600 { border-color: #cbd5e1; }
 .light .hover\:bg-slate-700:hover { background-color: #dbeafe; }
+
+.note th { border: 1px solid #334155; padding: 4px 8px; background: #f1f5f9; }
