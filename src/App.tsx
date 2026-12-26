@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { features } from './features/registry'
+import FileSync from './FileSync'
 
 export default function App() {
   const [activeId, setActiveId] = useState(features[0].id)
@@ -7,8 +8,9 @@ export default function App() {
 
   return (
     <div className="h-full flex flex-col bg-[#111318] text-slate-200 text-sm">
-      <header className="px-4 py-3 bg-[#0c0e13] border-b border-slate-700 font-semibold text-base">
-        MathWriter
+      <header className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-[#0c0e13] border-b border-slate-700 font-semibold text-base">
+          MathWriter
+          <FileSync />
       </header>
 
       <nav className="flex gap-1 px-3 pt-2 border-b border-slate-700 overflow-x-auto">
