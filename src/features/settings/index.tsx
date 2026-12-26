@@ -1,6 +1,8 @@
 import type { ChangeEvent } from 'react'
 import type { Feature } from '../registry'
 import { useSettings } from '../../lib/settings'
+import { useState } from 'react'
+import HelpWindow from './HelpWindow'
 
 const box = 'rounded-lg border border-slate-700 bg-[#1a1d24] p-4 flex flex-col gap-3'
 const field = 'rounded bg-slate-900 border border-slate-700 px-2 py-1'
@@ -43,9 +45,15 @@ function clearAll() {
 
 function Settings() {
   const { theme, angle, digits, grid, change } = useSettings()
+  const [help, setHelp] = useState(false)
 
   return (
     <div className="mx-auto max-w-lg flex flex-col gap-3 p-4">
+      <section className={box}>
+        <h2 className="font-semibold">Help</h2>
+        <button className={button} onClick={() => setHelp(true)}>📖 User guide</button>
+      </section>
+          {help && <HelpWindow onClose={() => setHelp(false)} />}
       <section className={box}>
         <h2 className="font-semibold">Appearance</h2>
         <label className="flex justify-between">

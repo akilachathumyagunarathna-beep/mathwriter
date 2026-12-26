@@ -109,7 +109,7 @@ math.import(
     solve: symbolic((p) => call('solve', p)),
     factor: symbolic((p) => call('factor', p)),
     expand: symbolic((p) => call('expand', p)),
-    limit: symbolic((p) => call('limit', p)),
+    limit: symbolic((p) => call('limit', p.map((a) => a.replace(/\binf\b/g, 'Infinity')))),
 
     sigma,
 
