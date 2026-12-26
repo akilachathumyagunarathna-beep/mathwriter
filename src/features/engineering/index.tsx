@@ -3,6 +3,10 @@ import katex from 'katex'
 import 'katex/dist/katex.min.css'
 import type { Feature } from '../registry'
 import { FORMULAS, type Formula } from './formulas'
+import { MECHATRONICS } from './mechatronics'
+
+const ALL = [...FORMULAS.map((f) => ({ ...f, group: 'Electrical' })), ...MECHATRONICS]
+const GROUPS = ['All', ...new Set(ALL.map((f) => f.group))]
 
 const round = (n: number) => String(Number(n.toPrecision(4)))
 
@@ -15,7 +19,8 @@ function Card({ formula }: { formula: Formula }) {
   let results: ReturnType<Formula['solve']> = []
   try {
     const numbers = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, Number(v)]))
-    if (Object.values(numbers).some((n) => !(n > 0))) throw new Error('Enter numbers above 0')
+   if (Object.values(values).some((v) => v.trim() === '')) throw new Error('Fill in every box')
+    if (!formula.signed && Object.values(numbers).some((n) => !(n > 0))) throw new Error('Enter numbers above 0')
     results = formula.solve(numbers)
   } catch (e) {
     error = (e as Error).message
@@ -65,6 +70,7 @@ function Card({ formula }: { formula: Formula }) {
 function Engineering() {
   const [search, setSearch] = useState('')
   const shown = search.trim().toLowerCase()
+  const [group, setGroup] = useState('All')
 
   return (
     <div className="flex flex-col gap-3 p-3">
@@ -72,15 +78,27 @@ function Engineering() {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder="Search: motor, voltage drop..."
-        className="max-w-sm rounded border border-slate-700 bg-slate-900 px-2 py-1"
-      />
+        className="max-w-sm rounded border border-slate-700 bg-slate-900 px-2 py-1"/>
+
+        <div className="flex flex-wrap gap-2">
+        {GROUPS.map((g) => (
+            <button
+            key={g}
+            onClick={() => setGroup(g)}
+            className={`rounded-full border px-3 py-1 ${g === group ? 'border-blue-500 bg-blue-600 text-white' : 'border-slate-700'}`}
+            >
+            {g}
+            </button>
+        ))}
+        </div>
+
       <p className="text-xs text-amber-400">
         For estimating and learning. Check designs against the relevant standard and manufacturer data.
       </p>
       <div className="grid items-start gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {FORMULAS.map((f) => (
+        {ALL.map((f) => (
           // hidden, not removed, so typed values stay while searching
-          <div key={f.title} hidden={!f.title.toLowerCase().includes(shown)}>
+          <div key={f.title} hidden={(group !== 'All' && f.group !== group) || !f.title.toLowerCase().includes(shown)}>
             <Card formula={f} />
           </div>
         ))}

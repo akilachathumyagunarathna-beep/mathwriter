@@ -4,6 +4,7 @@ export type Formula = {
   title: string
   tex: string
   note: string
+  signed?: boolean // zero and negative inputs allowed
   fields: Field[]
   solve: (v: Record<string, number>) => Result[]
 }
