@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { editor, run } from './editorDom'
+import { editor, normalScript, run } from './editorDom'
 
 const BUTTONS: [label: string, title: string, command: string, value?: string][] = [
   ['↶', 'Undo', 'undo'],
@@ -101,6 +101,8 @@ export default function Toolbar() {
       </select>
       <Palette label="Text" command="foreColor" colors={TEXT_COLORS} />
       <Palette label="Mark" command="hiliteColor" colors={MARK_COLORS} />
+      <button className={style} title="Back to normal text"onMouseDown={(e) => e.preventDefault()}onClick={normalScript}>x Normal
+</button>
 
       {BUTTONS.map(([label, title, command, value]) => (
         <button

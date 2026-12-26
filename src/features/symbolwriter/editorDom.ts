@@ -11,8 +11,10 @@ export function rememberSelection() {
 
 function restoreSelection() {
   const sel = window.getSelection()!
+  // still typing in the page: leave the cursor alone, so on/off buttons work
+  const inPage = document.activeElement === editor() && editor().contains(sel.anchorNode)
   editor().focus()
-  if (saved && editor().contains(saved.commonAncestorContainer)) {
+  if (!inPage && saved && editor().contains(saved.commonAncestorContainer)) {
     sel.removeAllRanges()
     sel.addRange(saved)
   }
@@ -40,5 +42,42 @@ export function insertHtml(html: string) {
     sel.removeAllRanges()
     sel.addRange(range)
   }
+  changed()
+}
+
+// the outermost superscript / subscript around the cursor, or null
+export function scriptAt() {
+  let node: Node | null = window.getSelection()?.anchorNode ?? null
+  let outer: HTMLElement | null = null
+  while (node && node !== editor()) {
+    if (node instanceof HTMLElement && (/^(SUP|SUB)$/.test(node.tagName) || /^(super|sub)$/.test(node.style.verticalAlign))) {
+      outer = node
+    }
+    node = node.parentNode
+  }
+  return outer
+}
+
+export function normalScript() {
+  const sel = restoreSelection()
+  if (!sel.isCollapsed) {
+    document.execCommand('removeFormat')
+    return changed()
+  }
+
+  const outer = scriptAt()
+  if (!outer) {
+    for (const command of ['superscript', 'subscript']) {
+      if (document.queryCommandState(command)) document.execCommand(command)
+    }
+    return
+  }
+
+  // a normal-height box with an invisible character holds the cursor
+  const normal = document.createElement('span')
+  normal.style.verticalAlign = 'baseline'
+  normal.textContent = '\u200B'
+  outer.after(normal)
+  sel.collapse(normal.firstChild, 1)
   changed()
 }

@@ -6,6 +6,7 @@ import DOMPurify from 'dompurify'
 import Ribbon from './Ribbon'
 import CustomShortcuts from './CustomShortcuts'
 import { allSymbols } from './customs'
+import { normalScript, scriptAt } from './editorDom'
 
 const KEY = 'mathwriter-note'
 const HTML_KEY = 'mathwriter-note-html'
@@ -77,7 +78,21 @@ function SymbolWriter() {
           save()
           suggest.update()
         }}
-        onKeyDown={suggest.onKeyDown}
+          onKeyDown={(e) => {
+          if (e.ctrlKey && (e.key === '.' || e.key === ',')) {
+            e.preventDefault()
+            document.execCommand(e.key === '.' ? 'superscript' : 'subscript')
+            return
+          }
+          suggest.onKeyDown(e)
+          if (e.defaultPrevented) return // the suggestion list used the key
+
+          if ((e.key === ' ' || e.key === 'Escape') && scriptAt()) {
+            e.preventDefault()
+            normalScript()
+            if (e.key === ' ') document.execCommand('insertText', false, ' ')
+          }
+        }}
         onBlur={suggest.close}
         onMouseUp={suggest.close}
         className="note w-full max-w-[794px] mx-auto flex-1 min-h-60 overflow-auto whitespace-pre-wrap rounded bg-white text-slate-900 p-10 text-base shadow-lg outline-none"/>
