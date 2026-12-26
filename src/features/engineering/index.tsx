@@ -80,6 +80,13 @@ function Engineering() {
         placeholder="Search: motor, voltage drop..."
         className="max-w-sm rounded border border-slate-700 bg-slate-900 px-2 py-1"/>
 
+            <a
+            href={`${import.meta.env.BASE_URL}MathWriter-Engineering-Guide.pdf`}
+            download
+            className="self-start rounded border border-slate-600 px-3 py-1">
+            ⬇ Calculator guide (PDF)
+            </a>
+
         <div className="flex flex-wrap gap-2">
         {GROUPS.map((g) => (
             <button
