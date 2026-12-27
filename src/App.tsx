@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { useSettings } from './lib/settings'
 import { features } from './features/registry'
 import FileSync from './FileSync'
+import { installKeyboard } from './lib/keyboard'
 
 export default function App() {
+  useEffect(() => installKeyboard(), [])
   const [activeId, setActiveId] = useState(features[0].id)
   const { theme, angle } = useSettings()
           useEffect(() => {
