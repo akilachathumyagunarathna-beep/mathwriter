@@ -7,6 +7,7 @@ import ChartBox from './ChartBox'
 import GraphBox from './GraphBox'
 import ObjectHandles from './ObjectHandles'
 import DataBox from './DataBox'
+import DeleteTools from './DeleteTools'
 
 const style = 'rounded border border-slate-700 bg-[#1a1d24] px-2 py-1 hover:bg-slate-700'
 const field = 'rounded bg-slate-900 border border-slate-700 px-2 py-1'
@@ -157,9 +158,10 @@ export default function InsertTab() {
           Page break
         </button>
 
-          {picked?.isConnected && (
-              <button className={`${style} text-red-400`} onClick={remove}>Delete object</button>
-            )}
+          <DeleteTools
+              picked={picked?.isConnected ? picked : null}
+              onDelete={remove}
+              onCleared={() => { setPicked(null); setEditing(null); setTex(null) }}/>
           </div>
 
           {box === 'chart' && <ChartBox onDone={() => setBox(null)} />}
