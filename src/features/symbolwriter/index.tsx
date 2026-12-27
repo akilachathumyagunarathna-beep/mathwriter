@@ -66,7 +66,7 @@ function SymbolWriter() {
     : CATS_BUILTIN[category].filter((k) => SM_BUILTIN[k])
 
   return (
-    <div className="h-full flex flex-col md:flex-row gap-3 p-3">
+    <div className="writer-layout h-full flex flex-col md:flex-row gap-3 p-3">
       <div className="flex-1 min-w-0 min-h-0 flex flex-col gap-2">
       <Ribbon />
       <div

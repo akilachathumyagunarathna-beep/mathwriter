@@ -113,7 +113,7 @@ export default function InsertTab() {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-1">
+      <div className="ribbon flex flex-wrap items-center gap-1">
         <button className={style} onClick={() => { setEditing(null); setTex(tex === null ? '' : null) }}>
           ∑ Equation
         </button>

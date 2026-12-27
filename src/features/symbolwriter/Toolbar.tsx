@@ -86,7 +86,7 @@ export default function Toolbar() {
   }
 
   return (
-    <div className="flex flex-wrap gap-1">
+    <div className="ribbon flex flex-wrap gap-1">
       <button className={style} onClick={newNote}>New</button>
       <button className={style} onClick={download}>Save .doc</button>
       <button className={style} onClick={() => window.print()}>Print / PDF</button>

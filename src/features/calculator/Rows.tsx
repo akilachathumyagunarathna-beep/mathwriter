@@ -27,7 +27,7 @@ const autoSave = (text: string) => {
   return (
     <div className="flex flex-col gap-2">
       {inputs.map((input, i) => (
-        <div key={i} className="flex items-center gap-2">
+        <div key={i} className="calc-row flex items-center gap-2">
           <span className="w-6 text-slate-500">{i + 1}</span>
           <button onClick={() => toggleGraph(input)}title="Graph on / off"className={`w-5 ${hidden.includes(input) ? 'opacity-30' : ''}`}style={{ color: curves.find((c) => c.label === input)?.color ?? 'transparent' }}>
             ●

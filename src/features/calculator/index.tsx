@@ -7,7 +7,7 @@ const box = 'rounded-lg border border-slate-700 bg-[#1a1d24] p-3'
 
 function Calculator() {
   return (
-    <div className="h-full flex flex-col md:flex-row gap-3 p-3">
+    <div className="calc-layout h-full flex flex-col md:flex-row gap-3 p-3">
      <div className="flex-1 flex flex-col gap-3 min-w-0 min-h-0 overflow-y-auto">
   <section className={`${box} shrink-0 max-h-[40vh] overflow-y-auto`}>
     <Rows />
