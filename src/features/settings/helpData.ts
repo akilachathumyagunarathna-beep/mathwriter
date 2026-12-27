@@ -140,3 +140,11 @@ export const BLOCK: [string, string][] = [
   ['A = [[1,2],[3,4]]\ninv(A)', 'Matrices'],
   ['plot sin(x); x/2', 'Draws graphs; separate them with ;'],
 ]
+
+// newer features, shown in the Guide tab too
+Object.assign(GUIDE, {
+  'Solver': ['Step-by-step: Equations (linear, quadratic, simultaneous), Derivative, Integral, Determinant, Inverse matrix', 'Integral: x^2 or x^2, 0, 1 for limits', 'Matrix: one row per line, numbers separated by spaces', 'Press an Example button to try it'],
+  'Engineering': ['Electrical, Electronics, Mechanical, Fluid power, Control and Robotics calculators', 'Search or pick a group; results change as you type', 'Copy report copies inputs and results', 'Estimates only: check real designs against standards and data sheets'],
+  'Computer': ['Bits and numbers, Text as bytes, Pixels and filters, Colour, Logic gates, Adder, CPU', 'CPU instructions: LOAD, READ, STORE, ADD, SUB, JNZ, OUT, HALT'],
+  'Keyboard': ['( [ { " close themselves; Backspace inside an empty pair removes both', 'Alt+1…6 tabs', 'Alt+L clear row, Alt+C copy answer, Alt+Delete delete row', 'Alt+Q equation, Alt+K command block, Alt+G data lab', 'Alt+/ shows the list; Ctrl+. superscript, Ctrl+, subscript'],
+})
