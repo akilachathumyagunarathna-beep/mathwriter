@@ -69,7 +69,7 @@ const press = (label: string) => buttons().find((b) => b.textContent?.includes(l
 function shortcuts(e: KeyboardEvent) {
   if (!e.altKey || e.ctrlKey || e.metaKey) return
   // the calculator row that has the cursor
-  const row = (e.target as HTMLElement).closest?.('input')?.parentElement
+  const row = (e.target as HTMLElement).closest?.('.calc-row')
   const inRow = (title: string) => row?.querySelector<HTMLButtonElement>(`button[title="${title}"]`)?.click()
 
   const writer: Record<string, string> = { KeyQ: 'Equation', KeyK: 'Command block', KeyG: 'Data lab' }

@@ -4,6 +4,7 @@ import { toTex } from '../../lib/tex'
 import MathView from './MathView'
 import { addDef } from '../../lib/defs'
 import { getCurves } from '../../lib/plot'
+import SuggestInput from './SuggestInput'
 
 export default function Rows() {
 const { inputs, setInputs, defs, setDefs } = useRows()
@@ -32,7 +33,7 @@ const autoSave = (text: string) => {
           <button onClick={() => toggleGraph(input)}title="Graph on / off"className={`w-5 ${hidden.includes(input) ? 'opacity-30' : ''}`}style={{ color: curves.find((c) => c.label === input)?.color ?? 'transparent' }}>
             ●
           </button>
-          <input
+          <SuggestInput
             autoFocus
             value={input}
             onChange={(e) => update(i, e.target.value)}
